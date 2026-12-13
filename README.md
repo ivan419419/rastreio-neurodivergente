@@ -14,7 +14,7 @@ Ela oferece três instrumentos de **rastreio inicial** (triagem):
 
 | Aba | Instrumento | Objetivo |
 |-----|-------------|----------|
-| 🧠 TDAH | ASRS-5 (OMS) | Rastreio rápido de sintomas de TDAH em adultos |
+| 🧠 TDAH | ASRS-v1.1 — rastreador de 6 itens | Rastreio inicial de TDAH em adultos; 4 ou mais respostas nas áreas sombreadas indicam considerar avaliação adicional (não diagnóstico) |
 | 🧩 TEA | AQ-10 | Triagem rápida de traços do espectro autista |
 | ⚡ AHSD | Reflexão baseada em literatura | Mapeamento de características associadas a Altas Habilidades / Superdotação |
 
@@ -41,3 +41,15 @@ Se quiser apoiar o trabalho, pode contribuir via Pix:
 
 **Feito com carinho por Ivan Moreira**  
 Contato: ajuda.neurodivergente@gmail.com
+
+
+## Instalação como PWA
+
+O projeto inclui manifesto web, ícones e cache offline básico dos arquivos do app. Em um site publicado sob HTTPS, use a opção de instalação do navegador. A política de privacidade está em `privacy.html`.
+
+**Triagem, não é diagnóstico. Procure profissional.**
+
+
+## Android / Google Play (preparação)
+
+Identificador de pacote definido: `com.ivan419419.rastreioneurodivergente`. A configuração TWA está em rascunho; AAB/APK ainda dependem de PWA público e validado, Digital Asset Links e assinatura Android.
