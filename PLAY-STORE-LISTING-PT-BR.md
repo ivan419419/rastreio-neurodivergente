@@ -15,6 +15,9 @@ A ferramenta não exige cadastro. As respostas são processadas no dispositivo e
 
 **Triagem, não é diagnóstico. Procure profissional.**
 
+## Identificador Android
+`com.ivan419419.rastreioneurodivergente`
+
 ## Categoria sugerida
 Saúde e fitness — confirmar disponibilidade na Play Console no momento do cadastro.
 
@@ -22,7 +25,7 @@ Saúde e fitness — confirmar disponibilidade na Play Console no momento do cad
 ajuda.neurodivergente@gmail.com
 
 ## Política de privacidade
-Página planejada como `privacy.html` na raiz do site. URL final só deve ser preenchida depois de escolher e testar o domínio definitivo.
+Página `privacy.html` na raiz do site. URL planejada para o domínio atual: https://ivan419419.github.io/rastreio-neurodivergente/privacy.html. Confirmar após validar a hospedagem e publicar a versão aprovada.
 
 ## Notas de publicação
 - Não declarar que a ferramenta diagnostica, trata ou previne condições.
