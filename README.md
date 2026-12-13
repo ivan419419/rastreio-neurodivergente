@@ -48,3 +48,8 @@ Contato: ajuda.neurodivergente@gmail.com
 O projeto inclui manifesto web, ícones e cache offline básico dos arquivos do app. Em um site publicado sob HTTPS, use a opção de instalação do navegador. A política de privacidade está em `privacy.html`.
 
 **Triagem, não é diagnóstico. Procure profissional.**
+
+
+## Android / Google Play (preparação)
+
+Identificador de pacote definido: `com.ivan419419.rastreioneurodivergente`. A configuração TWA está em rascunho; AAB/APK ainda dependem de PWA público e validado, Digital Asset Links e assinatura Android.
