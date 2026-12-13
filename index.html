@@ -64,6 +64,12 @@
         }
 
     </style>
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Ferramenta de triagem inicial e autoconhecimento. Triagem, não é diagnóstico. Procure profissional.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+    <link rel="privacy-policy" href="./privacy.html">
 </head>
 <body>
 <a class="pular-conteudo" href="#tdah">Pular para os testes</a>
@@ -275,6 +281,7 @@
 
 <footer>
     <p>Ferramenta Gratuita • Sem fins lucrativos • Código Aberto</p>
+    <p><a href="./privacy.html">Política de Privacidade</a></p>
     <p>Contato: ajuda.neurodivergente@gmail.com</p>
     <p>Não substitui diagnóstico — procure um profissional qualificado</p>
 </footer>
@@ -364,6 +371,12 @@ document.getElementById('formAhsd').addEventListener('submit', e=>{
     el.innerHTML = `<h4>Perfil: ${pts}/12 pontos</h4><p>${msg[nivel]}</p><p><em>Lembre-se: isso é só um espelho para reflexão, não um teste validado.</em></p>`;
     adicionarAcoesResultado(el,'AHSD — reflexão');
 });
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
