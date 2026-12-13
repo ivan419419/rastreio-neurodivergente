@@ -14,7 +14,7 @@ Ela oferece três instrumentos de **rastreio inicial** (triagem):
 
 | Aba | Instrumento | Objetivo |
 |-----|-------------|----------|
-| 🧠 TDAH | ASRS-5 (OMS) | Rastreio rápido de sintomas de TDAH em adultos |
+| 🧠 TDAH | ASRS-v1.1 — rastreador de 6 itens | Rastreio inicial de TDAH em adultos; 4 ou mais respostas nas áreas sombreadas indicam considerar avaliação adicional (não diagnóstico) |
 | 🧩 TEA | AQ-10 | Triagem rápida de traços do espectro autista |
 | ⚡ AHSD | Reflexão baseada em literatura | Mapeamento de características associadas a Altas Habilidades / Superdotação |
 
