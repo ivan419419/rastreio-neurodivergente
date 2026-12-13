@@ -41,3 +41,10 @@ Se quiser apoiar o trabalho, pode contribuir via Pix:
 
 **Feito com carinho por Ivan Moreira**  
 Contato: ajuda.neurodivergente@gmail.com
+
+
+## Instalação como PWA
+
+O projeto inclui manifesto web, ícones e cache offline básico dos arquivos do app. Em um site publicado sob HTTPS, use a opção de instalação do navegador. A política de privacidade está em `privacy.html`.
+
+**Triagem, não é diagnóstico. Procure profissional.**
