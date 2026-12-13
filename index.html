@@ -30,15 +30,50 @@
         footer{margin-top:40px;padding-top:20px;border-top:1px solid #ddd;text-align:center;font-size:0.95rem}
         .limpo{clear:both}
         .fonte{font-size:0.85rem;color:#64748b;margin-top:6px}
+    
+        /* Acessibilidade, responsividade e saída imprimível */
+        .pular-conteudo{position:absolute;left:-9999px;top:auto;background:#fff;color:#111;padding:12px;z-index:1000}
+        .pular-conteudo:focus{left:12px;top:12px}
+        :focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+        button,.bt-aba{min-height:44px}
+        .aviso-teste{background:#eff6ff;border-left:4px solid #2563eb;border-radius:6px;padding:12px 15px;margin:12px 0 18px}
+        .progresso-wrap{margin:16px 0;padding:12px;background:#fff;border-radius:8px}
+        .progresso-wrap progress{display:block;width:100%;height:14px;margin-top:6px;accent-color:#2563eb}
+        .acoes-resultado{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+        .acoes-resultado button{border:1px solid #2563eb;border-radius:6px;padding:10px 14px;background:#fff;color:#1e40af;font-size:1rem;cursor:pointer}
+        .bt-aba:focus-visible,.acoes-resultado button:focus-visible,button[type=submit]:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+        .fonte a{overflow-wrap:anywhere}
+        @media(max-width:600px){
+            body{padding:12px;font-size:16px}
+            h1{font-size:1.55rem;line-height:1.25}
+            .aba{display:flex;flex-direction:column;border-bottom:0;gap:6px}
+            .aba button{float:none;width:100%;text-align:left;border:1px solid #cbd5e1;border-radius:8px;padding:12px}
+            .aba button.ativo{border:2px solid var(--cor-principal);background:#eff6ff}
+            .conteudo-aba{padding:14px 0}
+            .pergunta{padding:14px 12px}
+            .pergunta label{margin:10px 0 10px 4px;min-height:28px}
+            button[type=submit]{width:100%;min-height:48px}
+            .chave-pix{max-width:100%;overflow-wrap:anywhere}
+        }
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+        @media print{
+            body.print-mode *{visibility:hidden!important}
+            body.print-mode .print-target,body.print-mode .print-target *{visibility:visible!important}
+            body.print-mode .print-target{display:block!important;position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#000!important;box-shadow:none!important}
+            body.print-mode .acoes-resultado{display:none!important}
+        }
+
     </style>
 </head>
 <body>
+<a class="pular-conteudo" href="#tdah">Pular para os testes</a>
 
 <header>
     <h1>🧠 Rastreio: Neurodivergência & Altas Habilidades</h1>
     <p>Ferramenta gratuita, baseada em instrumentos reconhecidos, sem cadastro</p>
     <hr style="margin:15px 0">
 </header>
+<main id="conteudo-principal">
 
 <div class="aviso">
     <strong>⚠️ AVISO IMPORTANTE:</strong> Esta é uma ferramenta de <strong>triagem inicial apenas</strong>.
@@ -46,19 +81,21 @@
     Para AHSD/Superdotação, avaliação formal exige testes de QI e análise multiprofissional.
 </div>
 
-<div class="aba">
-    <button class="bt-aba ativo" onclick="abrirAba(event, 'tdah')">🧠 TDAH (ASRS-v1.1 • 6 itens)</button>
-    <button class="bt-aba" onclick="abrirAba(event, 'tea')">🧩 TEA (AQ‑10)</button>
-    <button class="bt-aba" onclick="abrirAba(event, 'ahsd')">⚡ AHSD / Superdotação</button>
+<div class="aba" role="tablist" aria-label="Escolha um teste">
+    <button type="button" class="bt-aba ativo" id="tab-tdah" role="tab" aria-selected="true" aria-controls="tdah" tabindex="0" onclick="abrirAba(event, 'tdah')">🧠 TDAH (ASRS-v1.1 • 6 itens)</button>
+    <button type="button" class="bt-aba" id="tab-tea" role="tab" aria-selected="false" aria-controls="tea" tabindex="-1" onclick="abrirAba(event, 'tea')">🧩 TEA (AQ‑10)</button>
+    <button type="button" class="bt-aba" id="tab-ahsd" role="tab" aria-selected="false" aria-controls="ahsd" tabindex="-1" onclick="abrirAba(event, 'ahsd')">⚡ AHSD / Superdotação</button>
     <div class="limpo"></div>
 </div>
 
 <!-- ========== TDAH: ASRS-v1.1 6-Question Screener ========== -->
-<div class="conteudo-aba aberto" id="tdah">
+<section class="conteudo-aba aberto" id="tdah" role="tabpanel" aria-labelledby="tab-tdah" tabindex="0">
     <h3>ASRS-v1.1 — Rastreador de 6 itens</h3>
     <p>Responda conforme sua frequência nos últimos 6 meses</p>
+    <p class="aviso-teste"><strong>Triagem, não é diagnóstico. Procure profissional.</strong></p>
     <p class="fonte">Versão de 6 itens da Parte A da Symptom Checklist ASRS-v1.1. Conte as respostas nas áreas sombreadas: itens 1–3 a partir de “Às vezes”; itens 4–6 a partir de “Frequentemente”. Quatro ou mais respostas nessas áreas indicam que uma avaliação adicional pode ser considerada; não é diagnóstico. <a href="https://add.org/wp-content/uploads/2015/03/adhd-questionnaire-ASRS111.pdf" target="_blank" rel="noopener noreferrer">Fonte e instruções de pontuação (PDF)</a>.</p>
-    <form id="formTdah">
+    <form id="formTdah" aria-label="Questionário TDAH ASRS-v1.1, 6 itens">
+        <div class="progresso-wrap"><label for="progress-formTdah">Progresso ASRS-v1.1: <span id="progress-text-formTdah" aria-live="polite">0 de 6 respondidas</span></label><progress id="progress-formTdah" max="6" value="0">0%</progress></div>
         <div class="pergunta">
             <p>1. Dificuldade em terminar os detalhes finais de um projeto, depois que as partes desafiadoras já foram feitas?</p>
             <label><input type="radio" name="t1" value="0" required> Nunca</label>
@@ -110,13 +147,15 @@
         <button type="submit">Calcular Resultado</button>
     </form>
     <div id="resTdah" class="resultado"></div>
-</div>
+</section>
 
 <!-- ========== TEA AQ‑10 COMPLETO ========== -->
-<div class="conteudo-aba" id="tea">
+<section class="conteudo-aba" id="tea" role="tabpanel" aria-labelledby="tab-tea" tabindex="0" hidden>
     <h3>Escala AQ‑10 — Triagem Rápida</h3>
     <p>Marque a opção que melhor combina com você</p>
-    <form id="formTea">
+    <p class="aviso-teste"><strong>Triagem, não é diagnóstico. Procure profissional.</strong></p>
+    <form id="formTea" aria-label="Questionário TEA AQ-10, 10 itens">
+        <div class="progresso-wrap"><label for="progress-formTea">Progresso AQ-10: <span id="progress-text-formTea" aria-live="polite">0 de 10 respondidas</span></label><progress id="progress-formTea" max="10" value="0">0%</progress></div>
         <div class="pergunta">
             <p>1. Gosto de fazer as coisas sempre do mesmo jeito?</p>
             <label><input type="radio" name="a1" value="1" required> Concordo</label>
@@ -170,13 +209,15 @@
         <button type="submit">Calcular Resultado</button>
     </form>
     <div id="resTea" class="resultado"></div>
-</div>
+</section>
 
 <!-- ========== AHSD / SUPERDOTAÇÃO ========== -->
-<div class="conteudo-aba" id="ahsd">
+<section class="conteudo-aba" id="ahsd" role="tabpanel" aria-labelledby="tab-ahsd" tabindex="0" hidden>
     <h3>Traços Associados a Altas Habilidades / Superdotação</h3>
     <p>⚠️ <strong>Não é teste de QI</strong> — apenas mapeia características frequentemente descritas na literatura (Renzulli, Gagné) e na legislação brasileira.</p>
-    <form id="formAhsd">
+    <p class="aviso-teste"><strong>Triagem, não é diagnóstico. Procure profissional.</strong></p>
+    <form id="formAhsd" aria-label="Reflexão AHSD, 6 itens">
+        <div class="progresso-wrap"><label for="progress-formAhsd">Progresso Reflexão AHSD: <span id="progress-text-formAhsd" aria-live="polite">0 de 6 respondidas</span></label><progress id="progress-formAhsd" max="6" value="0">0%</progress></div>
         <div class="pergunta">
             <p>1. Curiosidade intensa: pergunta constantemente sobre tudo, quer entender profundamente?</p>
             <label><input type="radio" name="g1" value="0" required> Pouco/Nada</label>
@@ -216,7 +257,7 @@
         <button type="submit">Ver Perfil</button>
     </form>
     <div id="resAhsd" class="resultado"></div>
-</div>
+</section>
 
 <!-- 💛 ÁREA DE CONTRIBUIÇÃO VOLUNTÁRIA -->
 <div class="apoio">
@@ -237,13 +278,39 @@
     <p>Contato: ajuda.neurodivergente@gmail.com</p>
     <p>Não substitui diagnóstico — procure um profissional qualificado</p>
 </footer>
+</main>
 
 <script>
 function abrirAba(evt, nomeAba) {
-    document.querySelectorAll('.conteudo-aba').forEach(a=>a.classList.remove('aberto'));
-    document.querySelectorAll('.bt-aba').forEach(b=>b.classList.remove('ativo'));
-    document.getElementById(nomeAba).classList.add('aberto');
-    evt.currentTarget.classList.add('ativo');
+    document.querySelectorAll('.conteudo-aba').forEach(a=>{a.classList.remove('aberto');a.hidden=true;});
+    document.querySelectorAll('.bt-aba').forEach(b=>{b.classList.remove('ativo');b.setAttribute('aria-selected','false');b.tabIndex=-1;});
+    const painel=document.getElementById(nomeAba);painel.classList.add('aberto');painel.hidden=false;
+    const aba=evt.currentTarget;aba.classList.add('ativo');aba.setAttribute('aria-selected','true');aba.tabIndex=0;
+}
+document.querySelector('[role="tablist"]').addEventListener('keydown',e=>{
+    const tabs=[...document.querySelectorAll('[role="tab"]')];const i=tabs.indexOf(document.activeElement);let n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+tabs.length)%tabs.length;
+    if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;
+    if(n!==null){e.preventDefault();tabs[n].focus();tabs[n].click();}
+});
+const formConfigs=[['formTdah',6],['formTea',10],['formAhsd',6]];
+function atualizarProgresso(formId,total){
+    const form=document.getElementById(formId);const done=new Set([...form.querySelectorAll('input[type="radio"]:checked')].map(i=>i.name)).size;
+    document.getElementById('progress-'+formId).value=done;
+    document.getElementById('progress-text-'+formId).textContent=`${done} de ${total} respondidas`;
+}
+formConfigs.forEach(([id,total])=>{const f=document.getElementById(id);f.addEventListener('change',()=>atualizarProgresso(id,total));atualizarProgresso(id,total);});
+function textoDoResultado(el){return el.innerText.replace(/\n{3,}/g,'\n\n').trim();}
+function adicionarAcoesResultado(el,nomeTeste){
+    el.classList.add('print-target');el.setAttribute('tabindex','-1');
+    let acoes=el.querySelector('.acoes-resultado');if(acoes)return;
+    acoes=document.createElement('div');acoes.className='acoes-resultado';
+    const baixar=document.createElement('button');baixar.type='button';baixar.textContent='Baixar resultado (.txt)';
+    baixar.addEventListener('click',()=>{const texto=`${nomeTeste}\n\n${textoDoResultado(el)}\n\nTriagem, não é diagnóstico. Procure profissional.`;const blob=new Blob([texto],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='resultado-rastreio.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
+    const imprimir=document.createElement('button');imprimir.type='button';imprimir.textContent='Imprimir resultado';
+    imprimir.addEventListener('click',()=>{document.querySelectorAll('.print-target').forEach(x=>x.classList.remove('print-target'));el.classList.add('print-target');document.body.classList.add('print-mode');window.print();setTimeout(()=>document.body.classList.remove('print-mode'),800);});
+    acoes.append(baixar,imprimir);el.appendChild(acoes);
 }
 
 // ---- ASRS-v1.1 6-Question Screener: contar respostas nas áreas sombreadas ----
@@ -264,6 +331,7 @@ document.getElementById('formTdah').addEventListener('submit', e=>{
         ? 'Quatro ou mais respostas ficaram nas áreas sombreadas do rastreador. Isso indica que pode ser válido considerar uma avaliação profissional; não confirma TDAH.'
         : 'Menos de quatro respostas ficaram nas áreas sombreadas. Este resultado não confirma nem exclui TDAH; se houver dificuldades que preocupam você, converse com um profissional.';
     el.innerHTML = `<h4>${marcados} de 6 respostas nas áreas sombreadas</h4><p>${msg}</p>`;
+    adicionarAcoesResultado(el,'TDAH — ASRS-v1.1');
 });
 
 document.getElementById('formTea').addEventListener('submit', e=>{
@@ -279,6 +347,7 @@ document.getElementById('formTea').addEventListener('submit', e=>{
         alto: '💭 Uma pontuação de 6 ou mais costuma ser usada, na literatura, como sinal para considerar uma avaliação mais aprofundada sobre o espectro autista. Isso não é um diagnóstico — é só um ponto de partida para conversar com quem entende do assunto.'
     };
     el.innerHTML = `<h4>Pontuação: ${pts}/10</h4><p>${msg[nivel]}</p>`;
+    adicionarAcoesResultado(el,'TEA — AQ-10');
 });
 
 document.getElementById('formAhsd').addEventListener('submit', e=>{
@@ -293,6 +362,7 @@ document.getElementById('formAhsd').addEventListener('submit', e=>{
         alto: 'Muitos traços intensos apareceram nas suas respostas. Isso não é um diagnóstico — a única forma de confirmar AHSD é uma avaliação psicológica formal com testes psicométricos validados, incluindo QI.'
     };
     el.innerHTML = `<h4>Perfil: ${pts}/12 pontos</h4><p>${msg[nivel]}</p><p><em>Lembre-se: isso é só um espelho para reflexão, não um teste validado.</em></p>`;
+    adicionarAcoesResultado(el,'AHSD — reflexão');
 });
 </script>
 </body>
