@@ -1,0 +1,22 @@
+{
+  "packageId": "com.ivan419419.rastreioneurodivergente",
+  "host": "ivan419419.github.io",
+  "name": "Rastreio Neurodivergente",
+  "launcherName": "Rastreio",
+  "display": "standalone",
+  "themeColor": "#2563eb",
+  "navigationColor": "#1e293b",
+  "backgroundColor": "#f8fafc",
+  "enableNotifications": false,
+  "startUrl": "/rastreio-neurodivergente/",
+  "iconUrl": "https://ivan419419.github.io/rastreio-neurodivergente/assets/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": { "path": "./android.keystore", "alias": "android" },
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "webManifestUrl": "https://ivan419419.github.io/rastreio-neurodivergente/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "fullScopeUrl": "https://ivan419419.github.io/rastreio-neurodivergente/",
+  "minSdkVersion": 24,
+  "orientation": "portrait"
+}
