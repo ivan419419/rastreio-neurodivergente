@@ -47,17 +47,17 @@
 </div>
 
 <div class="aba">
-    <button class="bt-aba ativo" onclick="abrirAba(event, 'tdah')">🧠 TDAH (ASRS‑5 • OMS)</button>
+    <button class="bt-aba ativo" onclick="abrirAba(event, 'tdah')">🧠 TDAH (ASRS-v1.1 • 6 itens)</button>
     <button class="bt-aba" onclick="abrirAba(event, 'tea')">🧩 TEA (AQ‑10)</button>
     <button class="bt-aba" onclick="abrirAba(event, 'ahsd')">⚡ AHSD / Superdotação</button>
     <div class="limpo"></div>
 </div>
 
-<!-- ========== TDAH ASRS‑5 OFICIAL (6 itens, OMS) ========== -->
+<!-- ========== TDAH: ASRS-v1.1 6-Question Screener ========== -->
 <div class="conteudo-aba aberto" id="tdah">
-    <h3>Escala ASRS‑5 — Organização Mundial da Saúde</h3>
+    <h3>ASRS-v1.1 — Rastreador de 6 itens</h3>
     <p>Responda conforme sua frequência nos últimos 6 meses</p>
-    <p class="fonte">Instrumento: ASRS v1.1 Parte A (WHO). A pontuação oficial considera um limiar específico por pergunta, não uma soma simples.</p>
+    <p class="fonte">Versão de 6 itens da Parte A da Symptom Checklist ASRS-v1.1. Conte as respostas nas áreas sombreadas: itens 1–3 a partir de “Às vezes”; itens 4–6 a partir de “Frequentemente”. Quatro ou mais respostas nessas áreas indicam que uma avaliação adicional pode ser considerada; não é diagnóstico. <a href="https://add.org/wp-content/uploads/2015/03/adhd-questionnaire-ASRS111.pdf" target="_blank" rel="noopener noreferrer">Fonte e instruções de pontuação (PDF)</a>.</p>
     <form id="formTdah">
         <div class="pergunta">
             <p>1. Dificuldade em terminar os detalhes finais de um projeto, depois que as partes desafiadoras já foram feitas?</p>
@@ -246,8 +246,9 @@ function abrirAba(evt, nomeAba) {
     evt.currentTarget.classList.add('ativo');
 }
 
-// ---- ASRS-5 (OMS): limiar oficial por item (conta se o valor selecionado for >= limiar do item) ----
-// Itens 1-3: conta a partir de "Às vezes" (>=2). Itens 4-6: conta a partir de "Frequentemente" (>=3).
+// ---- ASRS-v1.1 6-Question Screener: contar respostas nas áreas sombreadas ----
+// Itens 1–3: “Às vezes” ou mais (>=2). Itens 4–6: “Frequentemente” ou mais (>=3).
+// Quatro ou mais itens sombreados indicam considerar avaliação adicional; não diagnosticam TDAH.
 const limiarAsrs = { t1:2, t2:2, t3:2, t4:3, t5:3, t6:3 };
 
 document.getElementById('formTdah').addEventListener('submit', e=>{
@@ -257,15 +258,12 @@ document.getElementById('formTdah').addEventListener('submit', e=>{
         const val = +document.querySelector(`input[name=${n}]:checked`).value;
         if (val >= limiarAsrs[n]) marcados++;
     });
-    const nivel = marcados <= 1 ? 'baixo' : marcados <= 3 ? 'medio' : 'alto';
     const el = document.getElementById('resTdah');
-    el.className = `resultado ${nivel}`; el.style.display='block';
-    const msg = {
-        baixo: '✅ Seu padrão de respostas não indica fortemente sinais de TDAH neste rastreio. Se ainda assim algo te incomoda no dia a dia, conversar com um profissional sempre é válido.',
-        medio: '💭 Alguns padrões de resposta chamam atenção. Vale observar como isso afeta seu dia a dia e, se fizer sentido pra você, conversar com um psicólogo(a) ou psiquiatra sobre o assunto.',
-        alto: '💭 Seu padrão de respostas é bastante compatível com o observado em adultos com TDAH. Isso não é um diagnóstico — pode ser um bom momento para buscar uma avaliação com psiquiatra ou psicólogo(a) especializado(a), no seu tempo.'
-    };
-    el.innerHTML = `<h4>${marcados} de 6 itens dentro do padrão de atenção da escala</h4><p>${msg[nivel]}</p>`;
+    el.className = 'resultado medio'; el.style.display='block';
+    const msg = marcados >= 4
+        ? 'Quatro ou mais respostas ficaram nas áreas sombreadas do rastreador. Isso indica que pode ser válido considerar uma avaliação profissional; não confirma TDAH.'
+        : 'Menos de quatro respostas ficaram nas áreas sombreadas. Este resultado não confirma nem exclui TDAH; se houver dificuldades que preocupam você, converse com um profissional.';
+    el.innerHTML = `<h4>${marcados} de 6 respostas nas áreas sombreadas</h4><p>${msg}</p>`;
 });
 
 document.getElementById('formTea').addEventListener('submit', e=>{
